@@ -131,13 +131,48 @@
   .cell.d{background:rgba(201,162,39,.07)}
   #cine{background:linear-gradient(rgba(3,6,5,.72),rgba(3,6,5,.88)),url('assets/hero.webp') center/cover no-repeat}
   #win{background:linear-gradient(rgba(3,6,5,.78),rgba(3,6,5,.9)),url('assets/hero.webp') center/cover no-repeat}
+
+  /* ===== 3-page flow: landing -> menu -> board ===== */
+  #landing{position:relative;border-radius:18px;overflow:hidden;min-height:92vh;
+    background:linear-gradient(180deg,rgba(4,8,6,.25),rgba(4,8,6,.05) 40%,rgba(4,8,6,.88) 88%),
+    url('assets/hero.webp') center/cover no-repeat;
+    display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:28px 18px 34px}
+  #landing h1{font-size:clamp(38px,9vw,64px);line-height:1.02;margin:6px 0 4px;text-shadow:0 4px 24px rgba(0,0,0,.8)}
+  #landing .sub{font-size:17px;color:#e8dfc8;text-shadow:0 2px 10px #000}
+  #rollEnter{margin-top:22px;background:linear-gradient(160deg,#e6c65a,#b8912a);color:#1c1607;border:none;
+    font-size:19px;font-weight:800;letter-spacing:.4px;padding:16px 34px;border-radius:999px;cursor:pointer;
+    box-shadow:0 10px 30px rgba(201,162,39,.45);display:flex;align-items:center;gap:12px}
+  #rollEnter:active{transform:scale(.97)}
+  #rollEnter .dieFace{width:30px;height:30px;background:#f5efe0}
+  #menu{display:none}
+  #menu .hero{min-height:170px}
+  #intro{position:fixed;inset:0;z-index:60;display:none;overflow:hidden;background:#040806}
+  #intro .bg{position:absolute;inset:0;background:url('assets/hero.webp') center/cover no-repeat;filter:brightness(.75)}
+  #introDice{position:absolute;left:50%;bottom:16%;transform:translateX(-50%)}
+  #introDice .dieFace{width:84px;height:84px;background:linear-gradient(150deg,#fff8e6,#d9c9a3);border-radius:16px;box-shadow:0 18px 40px rgba(0,0,0,.7)}
+  #introPawn{position:absolute;bottom:15%;left:-8%;width:54px;height:54px;border-radius:50% 50% 50% 8px;
+    background:radial-gradient(circle at 32% 28%,#ffffff99,transparent 42%),linear-gradient(160deg,#c0392b,#5e130c);
+    box-shadow:0 14px 28px rgba(0,0,0,.75);opacity:0}
+  #introHead{position:absolute;inset:0;background:url('assets/snakehead.webp') center/cover no-repeat;
+    transform:scale(.25);opacity:0;transform-origin:50% 55%}
+  #blackout{position:fixed;inset:0;background:#000;z-index:70;opacity:0;pointer-events:none;transition:opacity .45s}
+  #cine img.head{width:min(72vw,380px);border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.8)}
 </style>
 </head>
 <body>
 <div class="wrap">
 
-  <!-- HOME / LOBBY -->
-  <section id="home">
+  <!-- PAGE 1: LANDING -->
+  <section id="landing">
+    <p class="kicker">The board, reimagined</p>
+    <h1>Snakes &amp; Ladders <span class="v2">V2</span></h1>
+    <p class="sub">Girne ke baad bhi khel khatm nahi hota</p>
+    <div class="feats"><span>Comeback Dice</span><span>Cinematic Bite</span><span>Multi-Floor</span></div>
+    <button id="rollEnter"><span id="rollDie"></span>Dice Roll Karo — Andar Aao</button>
+  </section>
+
+  <!-- PAGE 2: MENU -->
+  <section id="menu">
     <div class="hero">
       <svg viewBox="0 0 400 260" aria-hidden="true">
         <defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1">
@@ -203,15 +238,10 @@
   </section>
 </div>
 
+<div id="intro"><div class="bg"></div><div id="introDice"></div><div id="introPawn"></div><div id="introHead"></div></div>
+<div id="blackout"></div>
 <div class="overlayScr" id="cine"><div>
-  <svg class="snakeSvg" viewBox="0 0 400 260">
-    <path d="M30 220 C120 220 90 130 180 130 C260 130 240 60 320 55" fill="none" stroke="#14663c" stroke-width="34" stroke-linecap="round"/>
-    <path d="M30 220 C120 220 90 130 180 130 C260 130 240 60 320 55" fill="none" stroke="#c9a227" stroke-width="34" stroke-linecap="round" stroke-dasharray="10 26"/>
-    <ellipse cx="332" cy="52" rx="42" ry="30" fill="#14663c"/>
-    <circle cx="344" cy="42" r="7" fill="#fff"/><circle cx="346" cy="42" r="3.5" fill="#111"/>
-    <path d="M368 58 l34 8 M402 66 l-14 -8 M402 66 l-16 6" stroke="#e63946" stroke-width="5" fill="none" stroke-linecap="round"/>
-    <path d="M352 72 l6 16 l7 -15" fill="#fff"/>
-  </svg>
+  <img class="head" src="assets/snakehead.webp" alt="">
   <h2>SNAKE BITE</h2><p id="cineText" style="font-size:17px;margin-top:6px"></p>
 </div></div>
 
@@ -252,30 +282,60 @@ function buildBoard(){
     d.innerHTML=n+(n===100?'<span class="flag">⚑</span>':'');
     g.appendChild(d);
   }
-  let s='<defs><linearGradient id="snakeGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e8a5a"/><stop offset=".55" stop-color="#14663c"/><stop offset="1" stop-color="#0a3d22"/></linearGradient></defs>';
+  let s=`<defs>
+    <linearGradient id="snakeGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2fae6e"/><stop offset=".45" stop-color="#177a46"/><stop offset="1" stop-color="#083d20"/>
+    </linearGradient>
+    <linearGradient id="woodGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8a5a2b"/><stop offset=".5" stop-color="#c98d45"/><stop offset="1" stop-color="#7a4c20"/>
+    </linearGradient></defs>`;
+  // ladders: wooden rails, rungs at perfectly even spacing
   for(const[from,to]of Object.entries(LADDERS)){
     const a=cellXY(+from),b=cellXY(+to);
-    const dx=b.y-a.y,dy=-(b.x-a.x),len=Math.hypot(dx,dy)||1,ox=dx/len*15,oy=dy/len*15;
-    s+=`<line x1="${a.x*10-ox}" y1="${a.y*10-oy}" x2="${b.x*10-ox}" y2="${b.y*10-oy}" stroke="var(--ladder)" stroke-width="9" stroke-linecap="round"/>`;
-    s+=`<line x1="${a.x*10+ox}" y1="${a.y*10+oy}" x2="${b.x*10+ox}" y2="${b.y*10+oy}" stroke="var(--ladder)" stroke-width="9" stroke-linecap="round"/>`;
-    for(let t=.12;t<1;t+=.14){const x=(a.x+(b.x-a.x)*t)*10,y=(a.y+(b.y-a.y)*t)*10;
-      s+=`<line x1="${x-ox}" y1="${y-oy}" x2="${x+ox}" y2="${y+oy}" stroke="var(--ladder)" stroke-width="7" stroke-linecap="round" opacity=".75"/>`;}
+    const dx=b.y-a.y,dy=-(b.x-a.x),len=Math.hypot(dx,dy)||1,ox=dx/len*16,oy=dy/len*16;
+    const dist=Math.hypot(b.x-a.x,b.y-a.y)*10;
+    const rungs=Math.max(3,Math.round(dist/58));
+    s+=`<g stroke-linecap="round">
+      <line x1="${a.x*10-ox+3}" y1="${a.y*10-oy+5}" x2="${b.x*10-ox+3}" y2="${b.y*10-oy+5}" stroke="rgba(0,0,0,.5)" stroke-width="11"/>
+      <line x1="${a.x*10+ox+3}" y1="${a.y*10+oy+5}" x2="${b.x*10+ox+3}" y2="${b.y*10+oy+5}" stroke="rgba(0,0,0,.5)" stroke-width="11"/>`;
+    for(let i=1;i<=rungs;i++){const t=i/(rungs+1),x=(a.x+(b.x-a.x)*t)*10,y=(a.y+(b.y-a.y)*t)*10;
+      s+=`<line x1="${x-ox}" y1="${y-oy}" x2="${x+ox}" y2="${y+oy}" stroke="url(#woodGrad)" stroke-width="8"/>`;}
+    s+=`<line x1="${a.x*10-ox}" y1="${a.y*10-oy}" x2="${b.x*10-ox}" y2="${b.y*10-oy}" stroke="url(#woodGrad)" stroke-width="10"/>
+        <line x1="${a.x*10+ox}" y1="${a.y*10+oy}" x2="${b.x*10+ox}" y2="${b.y*10+oy}" stroke="url(#woodGrad)" stroke-width="10"/></g>`;
   }
+  // snakes: tapered body built from overlapping segments along a smooth S-curve
+  const cubic=(p0,p1,p2,p3,t)=>{const u=1-t;return{
+    x:u*u*u*p0.x+3*u*u*t*p1.x+3*u*t*t*p2.x+t*t*t*p3.x,
+    y:u*u*u*p0.y+3*u*u*t*p1.y+3*u*t*t*p2.y+t*t*t*p3.y};};
   for(const[from,to]of Object.entries(SNAKES)){
     const a=cellXY(+from),b=cellXY(+to);
-    const mx=(a.x+b.x)/2*10+90,mx2=(a.x+b.x)/2*10-90;
-    const path=`M${a.x*10} ${a.y*10} C ${mx} ${a.y*10+60}, ${mx2} ${b.y*10-60}, ${b.x*10} ${b.y*10}`;
-    const ang=Math.atan2((b.y-a.y),(b.x-a.x))*180/Math.PI;
-    s+=`<path d="${path}" fill="none" stroke="rgba(0,0,0,.55)" stroke-width="21" stroke-linecap="round" transform="translate(4,7)"/>`;
-    s+=`<path d="${path}" fill="none" stroke="url(#snakeGrad)" stroke-width="19" stroke-linecap="round"/>`;
-    s+=`<path d="${path}" fill="none" stroke="#c9a227" stroke-width="19" stroke-linecap="round" stroke-dasharray="3 30" opacity=".8"/>`;
-    s+=`<path d="${path}" fill="none" stroke="rgba(255,255,255,.20)" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 38" transform="translate(0,-5)"/>`;
-    s+=`<g transform="translate(${a.x*10} ${a.y*10}) rotate(${ang})">
-      <ellipse rx="30" ry="21" fill="url(#snakeGrad)"/>
-      <circle cx="10" cy="-8" r="5.5" fill="#f5efe0"/><circle cx="10" cy="8" r="5.5" fill="#f5efe0"/>
-      <circle cx="12" cy="-8" r="2.6" fill="#0c0c0c"/><circle cx="12" cy="8" r="2.6" fill="#0c0c0c"/>
-      <path d="M28 0 l20 0 M48 0 l-8 -6 M48 0 l-8 6" stroke="#c0392b" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-      <path d="M20 9 l4 11 l5 -10" fill="#f5efe0"/></g>`;
+    const bend=Math.min(150,Math.hypot(b.x-a.x,b.y-a.y)*4.2);
+    const dir=(+from%2===0)?1:-1;
+    const p0={x:a.x*10,y:a.y*10},p3={x:b.x*10,y:b.y*10};
+    const p1={x:p0.x+dir*bend,y:p0.y+(p3.y-p0.y)*.28};
+    const p2={x:p3.x-dir*bend,y:p0.y+(p3.y-p0.y)*.72};
+    const N=46,pts=[];for(let i=0;i<=N;i++)pts.push(cubic(p0,p1,p2,p3,i/N));
+    const radius=t=>{ // thick near head, tapering to a fine tail point
+      const head=17*(1-Math.pow(t,1.6)*.82);
+      return Math.max(2.2,head*(t>.9?(1-(t-.9)*7):1));};
+    // shadow
+    s+=pts.map((pt,i)=>`<circle cx="${pt.x+5}" cy="${pt.y+8}" r="${radius(i/N)}" fill="rgba(0,0,0,.45)"/>`).join('');
+    // body segments, tail first so head overlaps
+    for(let i=N;i>=0;i--){const t=i/N,pt=pts[i],r=radius(t);
+      s+=`<circle cx="${pt.x}" cy="${pt.y}" r="${r}" fill="url(#snakeGrad)"/>`;
+      if(i%3===0&&r>6){ // scale banding
+        s+=`<circle cx="${pt.x}" cy="${pt.y}" r="${r*.97}" fill="none" stroke="rgba(201,162,39,.5)" stroke-width="2.4" stroke-dasharray="${r*1.1} ${r*2.2}"/>`;
+        s+=`<circle cx="${pt.x-r*.32}" cy="${pt.y-r*.38}" r="${r*.34}" fill="rgba(255,255,255,.20)"/>`;}}
+    // head, aimed along the curve
+    const ang=Math.atan2(pts[2].y-pts[0].y,pts[2].x-pts[0].x)*180/Math.PI;
+    s+=`<g transform="translate(${p0.x} ${p0.y}) rotate(${ang+180})">
+      <ellipse rx="31" ry="22" fill="url(#snakeGrad)"/>
+      <ellipse cx="6" cy="-4" rx="20" ry="12" fill="rgba(255,255,255,.13)"/>
+      <path d="M-6 -16 Q 12 -22 26 -8 M-6 16 Q 12 22 26 8" stroke="rgba(201,162,39,.65)" stroke-width="2.6" fill="none"/>
+      <circle cx="12" cy="-9" r="6" fill="#f5c542"/><circle cx="12" cy="9" r="6" fill="#f5c542"/>
+      <ellipse cx="13" cy="-9" rx="2" ry="4.6" fill="#0c0c0c"/><ellipse cx="13" cy="9" rx="2" ry="4.6" fill="#0c0c0c"/>
+      <path d="M30 0 l22 0 M52 0 l-9 -7 M52 0 l-9 7" stroke="#c0392b" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+      <path d="M22 10 l4 12 l5 -11 M22 -10 l4 -12 l5 11" fill="#f5efe0"/></g>`;
   }
   $('overlay').innerHTML=s;
 }
@@ -292,14 +352,14 @@ function makePlayers(){
 }
 function startGame(){
   makePlayers();turn=0;over=false;busy=false;
-  $('home').style.display='none';$('game').style.display='block';
+  $('menu').style.display='none';$('landing').style.display='none';$('game').style.display='block';
   $('win').classList.remove('show');$('pause').classList.remove('show');
   $('diceBtn').innerHTML=dieHTML(5);$('diceBtn').classList.remove('two');
   setStatus('<b>'+players[0].name+'</b> ki baari — dice dabao!');
   render();
 }
 function goHome(){
-  $('game').style.display='none';$('home').style.display='block';
+  $('game').style.display='none';$('menu').style.display='block';
   $('win').classList.remove('show');$('pause').classList.remove('show');
 }
 function render(){
@@ -415,6 +475,35 @@ function pickRow(id,fn){$(id).querySelectorAll('button').forEach(b=>b.onclick=()
 pickRow('countRow',b=>playerCount=+b.dataset.n);
 pickRow('floorRow',b=>totalFloors=+b.dataset.f);
 pickRow('themeRow',b=>{document.body.className=b.dataset.t;});
+
+$('rollDie').innerHTML=dieHTML(6);
+$('rollEnter').onclick=async()=>{
+  const intro=$('intro'),dice=$('introDice'),pawn=$('introPawn'),head=$('introHead'),bo=$('blackout');
+  intro.style.display='block';
+  // dice rolls
+  for(let i=0;i<9;i++){dice.innerHTML=dieHTML(1+Math.floor(Math.random()*6));
+    dice.style.transform=`translateX(-50%) rotate(${(i%2?14:-14)}deg) translateY(${i%2?-16:0}px)`;beep(500+i*40,.05);await sleep(95);}
+  dice.innerHTML=dieHTML(6);dice.style.transform='translateX(-50%)';beep(880,.15);
+  await sleep(350);
+  // pawn walks in and lands near dice
+  pawn.style.opacity='1';pawn.style.transition='left 1.15s ease-in-out';
+  pawn.style.left='calc(50% + 70px)';
+  for(let i=0;i<6;i++){pawn.style.transform=`translateY(${i%2?-14:0}px) rotate(-45deg)`;await sleep(190);}
+  pawn.style.transform='rotate(-45deg)';
+  await sleep(450);
+  // snake strikes: head zooms to full screen, swallowing pawn and dice
+  head.style.transition='transform 1.05s cubic-bezier(.6,0,.9,.4),opacity .5s';
+  head.style.opacity='1';head.style.transform='scale(1.6)';
+  beep(160,.5);
+  await sleep(1050);
+  bo.style.opacity='1';
+  await sleep(520);
+  intro.style.display='none';head.style.opacity='0';head.style.transform='scale(.25)';
+  pawn.style.left='-8%';pawn.style.opacity='0';
+  $('landing').style.display='none';$('menu').style.display='block';
+  await sleep(120);bo.style.opacity='0';
+};
+
 $('startBtn').onclick=startGame;
 $('diceBtn').onclick=takeTurn;
 $('homeBtn').onclick=goHome;
