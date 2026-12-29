@@ -80,6 +80,45 @@
   .menuBox button{width:100%;margin-top:10px;padding:14px;font-size:16px}
   .confetti{position:fixed;top:-12px;width:10px;height:16px;z-index:59;animation:fall linear forwards}
   @keyframes fall{to{transform:translateY(108vh) rotate(720deg)}}
+
+  /* ===== crafted art layer ===== */
+  body{background:
+    radial-gradient(900px 500px at 50% -10%, rgba(201,162,39,.14), transparent 60%),
+    radial-gradient(700px 700px at 85% 110%, rgba(20,102,60,.20), transparent 60%),
+    linear-gradient(165deg,var(--bg1),var(--bg2))}
+  .hero{position:relative;border:1px solid rgba(201,162,39,.35);border-radius:18px;overflow:hidden;
+    background:linear-gradient(160deg,#0c1410,#07090c 70%);padding:26px 20px 20px;margin-bottom:16px;
+    box-shadow:0 24px 60px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.06)}
+  .hero svg{position:absolute;right:-30px;top:-14px;width:300px;opacity:.95;filter:drop-shadow(0 14px 22px rgba(0,0,0,.6))}
+  .hero .kicker{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+  .hero h1{text-align:left;font-size:clamp(30px,7vw,46px);line-height:1.08}
+  .hero .sub{text-align:left;margin:10px 0 0;letter-spacing:1.6px}
+  .hero .feats{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;position:relative;z-index:2}
+  .hero .feats span{font-size:12px;letter-spacing:.6px;border:1px solid rgba(201,162,39,.4);color:#e8dcc0;
+    padding:5px 11px;border-radius:99px;background:rgba(0,0,0,.35)}
+  .boardBox{box-shadow:0 30px 70px rgba(0,0,0,.65),0 0 0 10px #0a0d10,0 0 0 11px rgba(201,162,39,.5),inset 0 0 80px rgba(0,0,0,.55)}
+  .boardBox::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:4;
+    background:radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(0,0,0,.5) 100%)}
+  .cell.a{background:linear-gradient(145deg,var(--cellA),rgba(0,0,0,.35))}
+  .cell.b{background:linear-gradient(145deg,var(--cellB),rgba(0,0,0,.35))}
+  .cell.c{background:linear-gradient(145deg,var(--cellC),rgba(0,0,0,.35))}
+  .cell.d{background:linear-gradient(145deg,var(--cellD),rgba(0,0,0,.35))}
+  .cell{box-shadow:inset 0 1px 0 rgba(255,255,255,.05),inset 0 -6px 10px rgba(0,0,0,.25)}
+  .pawn{border:2px solid rgba(255,240,200,.9);
+    box-shadow:0 10px 18px rgba(0,0,0,.65),inset 0 3px 6px rgba(255,255,255,.45),inset 0 -6px 10px rgba(0,0,0,.45)}
+  .pawn.hop{animation:hop .2s ease}
+  @keyframes hop{50%{margin-top:-14px}}
+  #diceBtn{background:linear-gradient(150deg,#faf4e2,#cfc29e);border:1px solid rgba(201,162,39,.6);
+    box-shadow:0 16px 34px rgba(0,0,0,.55),inset 0 2px 3px #fff,inset 0 -8px 14px rgba(120,95,40,.35)}
+  .dieFace{display:inline-grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);
+    width:62px;height:62px;padding:9px;gap:2px}
+  #diceBtn.two .dieFace{width:50px;height:50px;padding:7px}
+  .pip{border-radius:50%;background:radial-gradient(circle at 35% 30%,#4a4a4a,#0c0c0c 70%);
+    box-shadow:inset 0 2px 3px rgba(0,0,0,.8);visibility:hidden}
+  .pip.on{visibility:visible}
+  .pcard,.status{backdrop-filter:blur(8px);background:linear-gradient(150deg,rgba(255,255,255,.08),rgba(255,255,255,.02));
+    border:1px solid rgba(255,255,255,.12)}
+  .modeCard:hover{border-color:rgba(201,162,39,.7);transform:translateY(-2px)}
 </style>
 </head>
 <body>
@@ -87,8 +126,24 @@
 
   <!-- HOME / LOBBY -->
   <section id="home">
-    <h1>Snakes &amp; Ladders <span class="v2">V2</span></h1>
-    <p class="sub">Comeback dice · Cinematic snake bite · Multi-floor</p>
+    <div class="hero">
+      <svg viewBox="0 0 400 260" aria-hidden="true">
+        <defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#1e8a5a"/><stop offset=".55" stop-color="#14663c"/><stop offset="1" stop-color="#0a3d22"/>
+        </linearGradient></defs>
+        <path d="M20 235 C130 235 95 140 195 138 C285 136 255 58 330 50" fill="none" stroke="url(#hg)" stroke-width="40" stroke-linecap="round"/>
+        <path d="M20 235 C130 235 95 140 195 138 C285 136 255 58 330 50" fill="none" stroke="#c9a227" stroke-width="40" stroke-linecap="round" stroke-dasharray="3 30" opacity=".85"/>
+        <path d="M20 235 C130 235 95 140 195 138 C285 136 255 58 330 50" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="12" stroke-linecap="round" stroke-dasharray="2 44" transform="translate(0,-9)"/>
+        <ellipse cx="344" cy="48" rx="46" ry="32" fill="url(#hg)"/>
+        <circle cx="356" cy="37" r="8" fill="#f5efe0"/><circle cx="358" cy="37" r="4" fill="#0c0c0c"/>
+        <path d="M384 56 l36 9 M420 65 l-15 -9 M420 65 l-17 7" stroke="#c0392b" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M364 70 l7 18 l8 -17" fill="#f5efe0"/>
+      </svg>
+      <p class="kicker">The board, reimagined</p>
+      <h1>Snakes &amp;<br>Ladders <span class="v2">V2</span></h1>
+      <p class="sub">Girne ke baad bhi khel khatm nahi hota</p>
+      <div class="feats"><span>Comeback Dice</span><span>Cinematic Bite</span><span>Multi-Floor</span></div>
+    </div>
     <div class="modes">
       <div class="modeCard sel" data-mode="bot"><span class="ico">♟</span><b>Computer</b><span>Bot ke khilaf khelo</span></div>
       <div class="modeCard" data-mode="pass"><span class="ico">⚔</span><b>Pass &amp; Play</b><span>Ek phone, dost saath me</span></div>
@@ -128,7 +183,7 @@
     <div class="bottomBar">
       <div class="pstrip" id="pstrip"></div>
       <div class="diceBox">
-        <button id="diceBtn">⚄</button>
+        <button id="diceBtn"></button>
         <span class="diceLbl" id="diceLbl">Dice dabao</span>
       </div>
     </div>
@@ -166,7 +221,9 @@
 <script>
 const SNAKES = {99:28, 95:75, 93:73, 87:24, 64:60, 62:19, 54:34, 17:7};
 const LADDERS = {2:38, 4:14, 9:31, 21:42, 28:84, 36:44, 51:67, 71:91, 80:99};
-const FACES = ['⚀','⚁','⚂','⚃','⚄','⚅'];
+const PIPMAP={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+function dieHTML(n){return '<span class="dieFace">'+Array.from({length:9},(_,i)=>
+  `<span class="pip${PIPMAP[n].includes(i)?' on':''}"></span>`).join('')+'</span>';}
 const COLORS = ['#c0392b','#2e5fa3','#1e8a5a','#c9a227'];
 let mode='bot', playerCount=2, totalFloors=1, sound=true, busy=false, over=false;
 let players=[], turn=0;
@@ -183,7 +240,7 @@ function buildBoard(){
     d.innerHTML=n+(n===100?'<span class="flag">⚑</span>':'');
     g.appendChild(d);
   }
-  let s='';
+  let s='<defs><linearGradient id="snakeGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e8a5a"/><stop offset=".55" stop-color="#14663c"/><stop offset="1" stop-color="#0a3d22"/></linearGradient></defs>';
   for(const[from,to]of Object.entries(LADDERS)){
     const a=cellXY(+from),b=cellXY(+to);
     const dx=b.y-a.y,dy=-(b.x-a.x),len=Math.hypot(dx,dy)||1,ox=dx/len*15,oy=dy/len*15;
@@ -196,9 +253,17 @@ function buildBoard(){
     const a=cellXY(+from),b=cellXY(+to);
     const mx=(a.x+b.x)/2*10+90,mx2=(a.x+b.x)/2*10-90;
     const path=`M${a.x*10} ${a.y*10} C ${mx} ${a.y*10+60}, ${mx2} ${b.y*10-60}, ${b.x*10} ${b.y*10}`;
-    s+=`<path d="${path}" fill="none" stroke="#14663c" stroke-width="17" stroke-linecap="round" opacity=".94"/>`;
-    s+=`<path d="${path}" fill="none" stroke="#c9a227" stroke-width="17" stroke-linecap="round" stroke-dasharray="4 34"/>`;
-    s+=`<circle cx="${a.x*10}" cy="${a.y*10}" r="24" fill="#14663c"/><circle cx="${a.x*10-8}" cy="${a.y*10-7}" r="5" fill="#fff"/><circle cx="${a.x*10+8}" cy="${a.y*10-7}" r="5" fill="#fff"/><circle cx="${a.x*10-8}" cy="${a.y*10-7}" r="2.4" fill="#111"/><circle cx="${a.x*10+8}" cy="${a.y*10-7}" r="2.4" fill="#111"/>`;
+    const ang=Math.atan2((b.y-a.y),(b.x-a.x))*180/Math.PI;
+    s+=`<path d="${path}" fill="none" stroke="rgba(0,0,0,.55)" stroke-width="21" stroke-linecap="round" transform="translate(4,7)"/>`;
+    s+=`<path d="${path}" fill="none" stroke="url(#snakeGrad)" stroke-width="19" stroke-linecap="round"/>`;
+    s+=`<path d="${path}" fill="none" stroke="#c9a227" stroke-width="19" stroke-linecap="round" stroke-dasharray="3 30" opacity=".8"/>`;
+    s+=`<path d="${path}" fill="none" stroke="rgba(255,255,255,.20)" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 38" transform="translate(0,-5)"/>`;
+    s+=`<g transform="translate(${a.x*10} ${a.y*10}) rotate(${ang})">
+      <ellipse rx="30" ry="21" fill="url(#snakeGrad)"/>
+      <circle cx="10" cy="-8" r="5.5" fill="#f5efe0"/><circle cx="10" cy="8" r="5.5" fill="#f5efe0"/>
+      <circle cx="12" cy="-8" r="2.6" fill="#0c0c0c"/><circle cx="12" cy="8" r="2.6" fill="#0c0c0c"/>
+      <path d="M28 0 l20 0 M48 0 l-8 -6 M48 0 l-8 6" stroke="#c0392b" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <path d="M20 9 l4 11 l5 -10" fill="#f5efe0"/></g>`;
   }
   $('overlay').innerHTML=s;
 }
@@ -210,14 +275,14 @@ function makePlayers(){
       name: mode==='bot' ? (i===0?'Tum':'Bot '+(playerCount>2?i:'')) : 'Player '+(i+1)});
   }
   $('pawns').innerHTML=players.map((p,i)=>
-    `<div class="pawn" id="pawn${i}" style="background:${COLORS[i]}"></div>`).join('');
+    `<div class="pawn" id="pawn${i}" style="background:radial-gradient(circle at 32% 28%,#ffffff88,transparent 42%),linear-gradient(160deg,${COLORS[i]},#0c0c0c 130%)"></div>`).join('');
   $('pstrip').style.gridTemplateColumns = playerCount>2 ? '1fr 1fr' : '1fr 1fr';
 }
 function startGame(){
   makePlayers();turn=0;over=false;busy=false;
   $('home').style.display='none';$('game').style.display='block';
   $('win').classList.remove('show');$('pause').classList.remove('show');
-  $('diceBtn').textContent='⚄';$('diceBtn').classList.remove('two');
+  $('diceBtn').innerHTML=dieHTML(5);$('diceBtn').classList.remove('two');
   setStatus('<b>'+players[0].name+'</b> ki baari — dice dabao!');
   render();
 }
@@ -271,8 +336,8 @@ async function takeTurn(){
   btn.classList.toggle('two',comebackTurn);
   btn.classList.remove('shake');void btn.offsetWidth;btn.classList.add('shake');
   // dice ghumne ka effect
-  for(let i=0;i<6;i++){btn.textContent=dice.map(()=>FACES[Math.floor(Math.random()*6)]).join('');await sleep(70);}
-  btn.textContent=dice.map(d=>FACES[d-1]).join('');
+  for(let i=0;i<6;i++){btn.innerHTML=dice.map(()=>dieHTML(1+Math.floor(Math.random()*6))).join('');await sleep(70);}
+  btn.innerHTML=dice.map(dieHTML).join('');
   beep(600);
   const sum=dice.reduce((a,b)=>a+b,0);
   const doubleSix=comebackTurn&&dice[0]===6&&dice[1]===6;
@@ -284,7 +349,7 @@ async function takeTurn(){
     setStatus(`<b>${name}</b> ko exact ${100-p.pos} chahiye tha, ${sum} aaya — goti wahi ruki.`);
     await sleep(900);
   }else{
-    for(let s=0;s<sum;s++){p.pos++;p.score++;render();beep(500+p.pos*4,.06);await sleep(200);}
+    for(let s=0;s<sum;s++){p.pos++;p.score++;render();const pe=$('pawn'+turn);pe.classList.remove('hop');void pe.offsetWidth;pe.classList.add('hop');beep(500+p.pos*4,.06);await sleep(210);}
     if(p.pos===100){
       p.score+=50;
       if(p.floor<totalFloors){
@@ -354,7 +419,7 @@ $('emojiRow').querySelectorAll('button').forEach(b=>b.onclick=()=>{
   f.style.left=(15+Math.random()*70)+'vw';document.body.appendChild(f);
   setTimeout(()=>f.remove(),1900);beep(900,.08);
 });
-buildBoard();
+buildBoard();$('diceBtn').innerHTML=dieHTML(5);
 </script>
 </body>
 </html>
