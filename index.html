@@ -157,6 +157,86 @@
     transform:scale(.25);opacity:0;transform-origin:50% 55%}
   #blackout{position:fixed;inset:0;background:#000;z-index:70;opacity:0;pointer-events:none;transition:opacity .45s}
   #cine img.head{width:min(72vw,380px);border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.8)}
+
+  /* ===== landing: sirf ek dice ===== */
+  #landing .feats{display:none}
+  .diceScene{width:110px;height:110px;perspective:700px;margin:26px auto 6px;cursor:pointer}
+  .cube{width:100%;height:100%;position:relative;transform-style:preserve-3d;
+    transform:rotateX(-18deg) rotateY(28deg);transition:transform .35s}
+  .diceScene:hover .cube{transform:rotateX(-24deg) rotateY(38deg) scale(1.06)}
+  .face{position:absolute;inset:0;background:linear-gradient(150deg,#fff8e6,#e3d3ab);
+    border-radius:18px;box-shadow:inset 0 0 0 2px rgba(120,90,30,.35),inset 0 -14px 24px rgba(120,90,30,.25);
+    display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:16px}
+  .face .pip{width:17px;height:17px;border-radius:50%;background:transparent;place-self:center}
+  .face .pip.on{background:radial-gradient(circle at 35% 30%,#4a4a4a,#0c0c0c);box-shadow:inset 0 2px 3px rgba(0,0,0,.7)}
+  .f1{transform:rotateY(0deg) translateZ(55px)} .f2{transform:rotateY(90deg) translateZ(55px)}
+  .f3{transform:rotateY(180deg) translateZ(55px)} .f4{transform:rotateY(-90deg) translateZ(55px)}
+  .f5{transform:rotateX(90deg) translateZ(55px)} .f6{transform:rotateX(-90deg) translateZ(55px)}
+  .diceShadow{width:110px;height:20px;margin:14px auto 0;border-radius:50%;
+    background:radial-gradient(ellipse,rgba(0,0,0,.75),transparent 70%)}
+  @keyframes tumbleIn{
+    0%{transform:translateY(0) scale(1) rotateX(-18deg) rotateY(28deg)}
+    18%{transform:translateY(-90px) scale(.92) rotateX(-200deg) rotateY(160deg)}
+    38%{transform:translateY(-30px) scale(.8) rotateX(-420deg) rotateY(330deg)}
+    55%{transform:translateY(-120px) scale(.66) rotateX(-640deg) rotateY(520deg)}
+    72%{transform:translateY(-70px) scale(.55) rotateX(-830deg) rotateY(700deg)}
+    88%{transform:translateY(-105px) scale(.48) rotateX(-990deg) rotateY(850deg)}
+    100%{transform:translateY(-95px) scale(.45) rotateX(-1080deg) rotateY(900deg)}}
+  .cube.rolling{animation:tumbleIn 1.5s cubic-bezier(.3,.6,.4,1) forwards}
+  #introVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+  #introPawn2{position:absolute;left:50%;top:52%;width:64px;height:64px;margin:-32px;
+    border-radius:50% 50% 50% 8px;transform:rotate(-45deg) scale(.05);opacity:0;
+    background:radial-gradient(circle at 32% 28%,#ffffff99,transparent 42%),linear-gradient(160deg,#c0392b,#5e130c);
+    box-shadow:0 18px 34px rgba(0,0,0,.8)}
+
+  /* ===== PAGE 2: mobile-game lobby (Ludo King style), form nahi ===== */
+  #menu{position:relative;border-radius:18px;overflow:hidden;min-height:92vh;padding:0 16px 22px;
+    background:linear-gradient(180deg,rgba(4,8,6,.55),rgba(4,8,6,.35) 34%,rgba(4,8,6,.92) 82%),
+    url('assets/hero.webp') center/cover no-repeat}
+  #menu .hero{display:none}
+  .topHud{display:flex;align-items:center;justify-content:space-between;padding:14px 2px 4px}
+  .hudPill{display:flex;align-items:center;gap:8px;background:rgba(6,12,9,.72);
+    border:1px solid rgba(201,162,39,.55);border-radius:999px;padding:6px 14px 6px 6px;font-weight:800;font-size:14px}
+  .hudPill .ava{width:30px;height:30px;border-radius:50%;
+    background:radial-gradient(circle at 32% 28%,#ffffff99,transparent 42%),linear-gradient(160deg,#1e8a5a,#083d20);
+    border:2px solid #c9a227}
+  .hudPill .coin{width:22px;height:22px;border-radius:50%;margin-left:2px;
+    background:radial-gradient(circle at 35% 30%,#ffe9a3,#c9a227 70%);border:2px solid #8a6d14}
+  #menu h2.lobbyTitle{text-align:center;font-size:clamp(26px,6.5vw,38px);letter-spacing:1px;margin:16px 0 2px;
+    text-shadow:0 4px 20px rgba(0,0,0,.85)}
+  #menu .lobbySub{text-align:center;color:#e8dfc8;font-size:14px;text-shadow:0 2px 8px #000;margin-bottom:18px}
+  #menu .modes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0}
+  #menu .modeCard{border:none;border-radius:20px;padding:22px 10px 18px;text-align:center;cursor:pointer;color:#fff;
+    box-shadow:0 10px 0 rgba(0,0,0,.45),0 18px 34px rgba(0,0,0,.55),inset 0 2px 0 rgba(255,255,255,.45);
+    transition:transform .12s,box-shadow .12s;position:relative}
+  #menu .modeCard:active{transform:translateY(6px);box-shadow:0 4px 0 rgba(0,0,0,.45),0 10px 20px rgba(0,0,0,.5)}
+  #menu .modeCard[data-mode=bot]{background:linear-gradient(165deg,#2fae6e,#0d5c33)}
+  #menu .modeCard[data-mode=pass]{background:linear-gradient(165deg,#e6c65a,#a87e1c);color:#241a04}
+  #menu .modeCard[data-mode=online]{background:linear-gradient(165deg,#3f7fd1,#1d4478)}
+  #menu .modeCard[data-mode=room]{background:linear-gradient(165deg,#9a5fd1,#55257f)}
+  #menu .modeCard .ico{display:block;font-size:40px;line-height:1;margin-bottom:8px;text-shadow:0 3px 8px rgba(0,0,0,.4)}
+  #menu .modeCard b{display:block;font-size:19px;letter-spacing:.4px}
+  #menu .modeCard span:last-child{font-size:12.5px;opacity:.88}
+  #menu .modeCard.sel{outline:3px solid #fff;outline-offset:2px}
+  #menu .modeCard.soon{filter:saturate(.55) brightness(.8)}
+  #menu .modeCard.soon::after{content:'JALD';position:absolute;top:10px;right:-6px;background:#c0392b;color:#fff;
+    font-size:10px;font-weight:900;letter-spacing:1px;padding:3px 10px;border-radius:4px;transform:rotate(6deg)}
+  .chipBar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:20px;
+    background:rgba(6,12,9,.66);border:1px solid rgba(201,162,39,.4);border-radius:999px;padding:8px 8px 8px 18px}
+  .chipBar .cap{font-weight:800;font-size:13.5px;letter-spacing:.6px;color:#e8dfc8;white-space:nowrap}
+  #menu .row{display:flex;gap:6px;margin:0}
+  #menu .row button{border:none;border-radius:999px;padding:10px 16px;font-weight:800;font-size:14px;cursor:pointer;
+    background:rgba(255,255,255,.12);color:#f5efe0;transition:all .15s}
+  #menu .row button.on{background:linear-gradient(165deg,#e6c65a,#b8912a);color:#241a04;
+    box-shadow:0 4px 14px rgba(201,162,39,.5)}
+  #menu .lbl{display:none}
+  #menu #startBtn{width:100%;margin-top:24px;border:none;border-radius:999px;padding:19px;cursor:pointer;
+    font-size:22px;font-weight:900;letter-spacing:3px;color:#241a04;
+    background:linear-gradient(180deg,#ffe9a3,#e6c65a 45%,#b8912a);
+    box-shadow:0 9px 0 #7a5c10,0 20px 40px rgba(201,162,39,.45),inset 0 2px 0 rgba(255,255,255,.7);
+    transition:transform .12s,box-shadow .12s}
+  #menu #startBtn:active{transform:translateY(6px);box-shadow:0 3px 0 #7a5c10,0 12px 24px rgba(201,162,39,.4)}
+  #menu .rules{display:none}
 </style>
 </head>
 <body>
@@ -168,7 +248,10 @@
     <h1>Snakes &amp; Ladders <span class="v2">V2</span></h1>
     <p class="sub">Girne ke baad bhi khel khatm nahi hota</p>
     <div class="feats"><span>Comeback Dice</span><span>Cinematic Bite</span><span>Multi-Floor</span></div>
-    <button id="rollEnter"><span id="rollDie"></span>Dice Roll Karo — Andar Aao</button>
+    <div class="diceScene" id="rollEnter" title="Dice">
+      <div class="cube" id="cube"></div>
+    </div>
+    <div class="diceShadow"></div>
   </section>
 
   <!-- PAGE 2: MENU -->
@@ -191,26 +274,29 @@
       <p class="sub">Girne ke baad bhi khel khatm nahi hota</p>
       <div class="feats"><span>Comeback Dice</span><span>Cinematic Bite</span><span>Multi-Floor</span></div>
     </div>
+    <div class="topHud">
+      <div class="hudPill"><span class="ava"></span>Tum</div>
+      <div class="hudPill"><span class="coin"></span>1,000</div>
+    </div>
+    <h2 class="lobbyTitle">SNAKES &amp; LADDERS V2</h2>
+    <p class="lobbySub">Girne ke baad bhi khel khatm nahi hota</p>
     <div class="modes">
       <div class="modeCard sel" data-mode="bot"><span class="ico">♟</span><b>Computer</b><span>Bot ke khilaf khelo</span></div>
       <div class="modeCard" data-mode="pass"><span class="ico">⚔</span><b>Pass &amp; Play</b><span>Ek phone, dost saath me</span></div>
       <div class="modeCard soon" data-mode="online"><span class="ico">◎</span><b>Online</b><span>Jald aa raha hai</span></div>
       <div class="modeCard soon" data-mode="room"><span class="ico">⬢</span><b>Private Room</b><span>Jald aa raha hai</span></div>
     </div>
-    <p class="lbl">Kitne players?</p>
-    <div class="row" id="countRow">
-      <button data-n="2" class="on">2 Players</button><button data-n="3">3 Players</button><button data-n="4">4 Players</button>
-    </div>
-    <p class="lbl">Floors</p>
-    <div class="row" id="floorRow">
-      <button data-f="1" class="on">1 Floor · Quick</button><button data-f="2">2 Floors</button><button data-f="3">3 Floors</button>
-    </div>
-    <p class="lbl">Board theme</p>
-    <div class="row" id="themeRow">
+    <div class="chipBar"><span class="cap">PLAYERS</span><div class="row" id="countRow">
+      <button data-n="2" class="on">2</button><button data-n="3">3</button><button data-n="4">4</button>
+    </div></div>
+    <div class="chipBar"><span class="cap">FLOORS</span><div class="row" id="floorRow">
+      <button data-f="1" class="on">1</button><button data-f="2">2</button><button data-f="3">3</button>
+    </div></div>
+    <div class="chipBar"><span class="cap">THEME</span><div class="row" id="themeRow">
       <button data-t="" class="on">Midnight</button><button data-t="theme-emerald">Emerald</button>
       <button data-t="theme-royal">Royal</button><button data-t="theme-ember">Ember</button>
-    </div>
-    <button id="startBtn">Khel Shuru Karo</button>
+    </div></div>
+    <button id="startBtn">▶ PLAY</button>
     <p class="rules"><b>V2 rule:</b> Bade snake se 30+ ghar neeche gire to <span class="badge">COMEBACK</span> — agle 3 turns me <b>2 dice</b> milenge, dono par 6 aaya to extra chance. Rule sabke liye barabar, pehle se saaf. Seedhi chadhne par points +, snake par points −. 100 par exact pahunchna hai; multi-floor me 100 = agla floor.</p>
   </section>
 
@@ -238,7 +324,7 @@
   </section>
 </div>
 
-<div id="intro"><div class="bg"></div><div id="introDice"></div><div id="introPawn"></div><div id="introHead"></div></div>
+<div id="intro"><div class="bg"></div><video id="introVideo" src="assets/intro.mp4" playsinline preload="auto"></video><div id="introPawn2"></div><div id="introDice"></div><div id="introPawn"></div><div id="introHead"></div></div>
 <div id="blackout"></div>
 <div class="overlayScr" id="cine"><div>
   <img class="head" src="assets/snakehead.webp" alt="">
@@ -289,53 +375,30 @@ function buildBoard(){
     <linearGradient id="woodGrad" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#8a5a2b"/><stop offset=".5" stop-color="#c98d45"/><stop offset="1" stop-color="#7a4c20"/>
     </linearGradient></defs>`;
-  // ladders: wooden rails, rungs at perfectly even spacing
+  // ladders: asal lakdi ki seedhi sprite
   for(const[from,to]of Object.entries(LADDERS)){
     const a=cellXY(+from),b=cellXY(+to);
-    const dx=b.y-a.y,dy=-(b.x-a.x),len=Math.hypot(dx,dy)||1,ox=dx/len*16,oy=dy/len*16;
-    const dist=Math.hypot(b.x-a.x,b.y-a.y)*10;
-    const rungs=Math.max(3,Math.round(dist/58));
-    s+=`<g stroke-linecap="round">
-      <line x1="${a.x*10-ox+3}" y1="${a.y*10-oy+5}" x2="${b.x*10-ox+3}" y2="${b.y*10-oy+5}" stroke="rgba(0,0,0,.5)" stroke-width="11"/>
-      <line x1="${a.x*10+ox+3}" y1="${a.y*10+oy+5}" x2="${b.x*10+ox+3}" y2="${b.y*10+oy+5}" stroke="rgba(0,0,0,.5)" stroke-width="11"/>`;
-    for(let i=1;i<=rungs;i++){const t=i/(rungs+1),x=(a.x+(b.x-a.x)*t)*10,y=(a.y+(b.y-a.y)*t)*10;
-      s+=`<line x1="${x-ox}" y1="${y-oy}" x2="${x+ox}" y2="${y+oy}" stroke="url(#woodGrad)" stroke-width="8"/>`;}
-    s+=`<line x1="${a.x*10-ox}" y1="${a.y*10-oy}" x2="${b.x*10-ox}" y2="${b.y*10-oy}" stroke="url(#woodGrad)" stroke-width="10"/>
-        <line x1="${a.x*10+ox}" y1="${a.y*10+oy}" x2="${b.x*10+ox}" y2="${b.y*10+oy}" stroke="url(#woodGrad)" stroke-width="10"/></g>`;
+    const ax=a.x*10,ay=a.y*10,bx=b.x*10,by=b.y*10;
+    const dist=Math.hypot(bx-ax,by-ay);
+    const ang=Math.atan2(by-ay,bx-ax)*180/Math.PI+90;
+    const h=dist*1.04,w=Math.max(52,h*0.30);
+    s+=`<g transform="translate(${ax} ${ay}) rotate(${ang})">
+      <image href="assets/ladder.png" x="${-w/2}" y="${-h}" width="${w}" height="${h}"
+        preserveAspectRatio="none" style="filter:drop-shadow(5px 8px 5px rgba(0,0,0,.6))"/></g>`;
   }
-  // snakes: tapered body built from overlapping segments along a smooth S-curve
-  const cubic=(p0,p1,p2,p3,t)=>{const u=1-t;return{
-    x:u*u*u*p0.x+3*u*u*t*p1.x+3*u*t*t*p2.x+t*t*t*p3.x,
-    y:u*u*u*p0.y+3*u*u*t*p1.y+3*u*t*t*p2.y+t*t*t*p3.y};};
+  // snakes: asal art sprite, head upar wale ghar par, poonchh neeche wale ki taraf
+  const SPECIES=['snake.png','snake-cobra.png','snake-python.png','snake-viper.png'];
+  let flip=1,sp=0;
   for(const[from,to]of Object.entries(SNAKES)){
     const a=cellXY(+from),b=cellXY(+to);
-    const bend=Math.min(150,Math.hypot(b.x-a.x,b.y-a.y)*4.2);
-    const dir=(+from%2===0)?1:-1;
-    const p0={x:a.x*10,y:a.y*10},p3={x:b.x*10,y:b.y*10};
-    const p1={x:p0.x+dir*bend,y:p0.y+(p3.y-p0.y)*.28};
-    const p2={x:p3.x-dir*bend,y:p0.y+(p3.y-p0.y)*.72};
-    const N=46,pts=[];for(let i=0;i<=N;i++)pts.push(cubic(p0,p1,p2,p3,i/N));
-    const radius=t=>{ // thick near head, tapering to a fine tail point
-      const head=17*(1-Math.pow(t,1.6)*.82);
-      return Math.max(2.2,head*(t>.9?(1-(t-.9)*7):1));};
-    // shadow
-    s+=pts.map((pt,i)=>`<circle cx="${pt.x+5}" cy="${pt.y+8}" r="${radius(i/N)}" fill="rgba(0,0,0,.45)"/>`).join('');
-    // body segments, tail first so head overlaps
-    for(let i=N;i>=0;i--){const t=i/N,pt=pts[i],r=radius(t);
-      s+=`<circle cx="${pt.x}" cy="${pt.y}" r="${r}" fill="url(#snakeGrad)"/>`;
-      if(i%3===0&&r>6){ // scale banding
-        s+=`<circle cx="${pt.x}" cy="${pt.y}" r="${r*.97}" fill="none" stroke="rgba(201,162,39,.5)" stroke-width="2.4" stroke-dasharray="${r*1.1} ${r*2.2}"/>`;
-        s+=`<circle cx="${pt.x-r*.32}" cy="${pt.y-r*.38}" r="${r*.34}" fill="rgba(255,255,255,.20)"/>`;}}
-    // head, aimed along the curve
-    const ang=Math.atan2(pts[2].y-pts[0].y,pts[2].x-pts[0].x)*180/Math.PI;
-    s+=`<g transform="translate(${p0.x} ${p0.y}) rotate(${ang+180})">
-      <ellipse rx="31" ry="22" fill="url(#snakeGrad)"/>
-      <ellipse cx="6" cy="-4" rx="20" ry="12" fill="rgba(255,255,255,.13)"/>
-      <path d="M-6 -16 Q 12 -22 26 -8 M-6 16 Q 12 22 26 8" stroke="rgba(201,162,39,.65)" stroke-width="2.6" fill="none"/>
-      <circle cx="12" cy="-9" r="6" fill="#f5c542"/><circle cx="12" cy="9" r="6" fill="#f5c542"/>
-      <ellipse cx="13" cy="-9" rx="2" ry="4.6" fill="#0c0c0c"/><ellipse cx="13" cy="9" rx="2" ry="4.6" fill="#0c0c0c"/>
-      <path d="M30 0 l22 0 M52 0 l-9 -7 M52 0 l-9 7" stroke="#c0392b" stroke-width="3.6" fill="none" stroke-linecap="round"/>
-      <path d="M22 10 l4 12 l5 -11 M22 -10 l4 -12 l5 11" fill="#f5efe0"/></g>`;
+    const ax=a.x*10,ay=a.y*10,bx=b.x*10,by=b.y*10;
+    const dist=Math.hypot(bx-ax,by-ay);
+    const ang=Math.atan2(by-ay,bx-ax)*180/Math.PI+90; // sprite ka head upar hai
+    const h=dist*1.06,w=h*0.47;
+    flip=-flip;
+    s+=`<g transform="translate(${ax} ${ay}) rotate(${ang}) scale(${flip} 1)">
+      <image href="assets/${SPECIES[sp++%4]}" x="${-w/2}" y="${-h*0.06}" width="${w}" height="${h}"
+        style="filter:drop-shadow(6px 10px 6px rgba(0,0,0,.6))"/></g>`;
   }
   $('overlay').innerHTML=s;
 }
@@ -476,34 +539,32 @@ pickRow('countRow',b=>playerCount=+b.dataset.n);
 pickRow('floorRow',b=>totalFloors=+b.dataset.f);
 pickRow('themeRow',b=>{document.body.className=b.dataset.t;});
 
-$('rollDie').innerHTML=dieHTML(6);
+const FACES={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+$('cube').innerHTML=[1,2,3,4,5,6].map(n=>
+  `<div class="face f${n}">`+Array.from({length:9},(_,i)=>
+  `<span class="pip${FACES[n].includes(i)?' on':''}"></span>`).join('')+'</div>').join('');
 $('rollEnter').onclick=async()=>{
-  const intro=$('intro'),dice=$('introDice'),pawn=$('introPawn'),head=$('introHead'),bo=$('blackout');
-  intro.style.display='block';
-  // dice rolls
-  for(let i=0;i<9;i++){dice.innerHTML=dieHTML(1+Math.floor(Math.random()*6));
-    dice.style.transform=`translateX(-50%) rotate(${(i%2?14:-14)}deg) translateY(${i%2?-16:0}px)`;beep(500+i*40,.05);await sleep(95);}
-  dice.innerHTML=dieHTML(6);dice.style.transform='translateX(-50%)';beep(880,.15);
-  await sleep(350);
-  // pawn walks in and lands near dice
-  pawn.style.opacity='1';pawn.style.transition='left 1.15s ease-in-out';
-  pawn.style.left='calc(50% + 70px)';
-  for(let i=0;i<6;i++){pawn.style.transform=`translateY(${i%2?-14:0}px) rotate(-45deg)`;await sleep(190);}
-  pawn.style.transform='rotate(-45deg)';
-  await sleep(450);
-  // snake strikes: head zooms to full screen, swallowing pawn and dice
-  head.style.transition='transform 1.05s cubic-bezier(.6,0,.9,.4),opacity .5s';
-  head.style.opacity='1';head.style.transform='scale(1.6)';
-  beep(160,.5);
-  await sleep(1050);
-  bo.style.opacity='1';
-  await sleep(520);
-  intro.style.display='none';head.style.opacity='0';head.style.transform='scale(.25)';
-  pawn.style.left='-8%';pawn.style.opacity='0';
+  const cube=$('cube'),intro=$('intro'),bo=$('blackout'),vid=$('introVideo'),pawn=$('introPawn2');
+  cube.classList.add('rolling');           // dice screen ke andar ki taraf ludhakta hai
+  for(let i=0;i<7;i++){beep(420+i*70,.05);await sleep(200);}
+  await sleep(250);
+  intro.style.display='block';             // goti screen ke bahut andar se bahar aati hai
+  pawn.style.transition='transform 1.1s cubic-bezier(.2,.7,.3,1),opacity .4s';
+  pawn.style.opacity='1';pawn.style.transform='rotate(-45deg) scale(1.5)';
+  beep(660,.12);await sleep(1150);
+  // asli snake: video me aakar dice+goti nigal jata hai, munh screen bhar deta hai
+  let played=false;
+  try{vid.style.display='block';await vid.play();played=true;}catch(e){}
+  if(played){await new Promise(r=>{vid.onended=r;setTimeout(r,7000);});}
+  else{const head=$('introHead');head.style.transition='transform 1.05s cubic-bezier(.6,0,.9,.4),opacity .5s';
+    head.style.opacity='1';head.style.transform='scale(1.6)';beep(160,.5);await sleep(1050);}
+  bo.style.opacity='1';await sleep(520);
+  intro.style.display='none';vid.style.display='none';vid.pause();
+  pawn.style.opacity='0';pawn.style.transform='rotate(-45deg) scale(.05)';
+  cube.classList.remove('rolling');
   $('landing').style.display='none';$('menu').style.display='block';
   await sleep(120);bo.style.opacity='0';
 };
-
 $('startBtn').onclick=startGame;
 $('diceBtn').onclick=takeTurn;
 $('homeBtn').onclick=goHome;
